@@ -161,8 +161,16 @@ input[type=text]:focus,input[type=number]:focus{outline:none;border-color:#fff;b
 .who{padding:20px 0;border-top:1px solid rgba(240,228,214,.22)}
 .who:first-of-type{border-top:0}
 .who .nm{font-family:var(--hand);font-size:50px;line-height:1.05;color:#f0e0cf}
-.who .num{letter-spacing:.16em;font-size:16px;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+.who .num{letter-spacing:.16em;font-size:16px;margin:2px 0 0;font-variant-numeric:tabular-nums}
 .acts{display:flex;gap:10px;justify-content:center}
+.gift{padding-top:0}
+.giftrow{padding:14px 0;border-top:1px solid rgba(240,228,214,.22)}
+.giftrow:first-of-type{border-top:0}
+.giftrow .gl{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(240,228,214,.7);margin-bottom:4px}
+.giftrow .gv{display:block;font-size:20px;letter-spacing:.06em;color:#f6ead9}
+.giftrow .acct{font-size:26px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.gift .copy{margin:10px auto 0;min-width:200px;border-radius:20px;padding:11px 18px;font-family:var(--serif)}
+.gift .thanksnote{font-family:var(--hand);font-size:34px;color:#e9cf8f;margin-top:16px;line-height:1.1}
 .acts .pill{border-radius:20px;min-width:112px;padding:10px 16px}
 .optrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .optrow .opt span{text-align:center}
@@ -475,12 +483,26 @@ a{-webkit-tap-highlight-color:transparent}
       <p class="rtitle">RSVP</p>
       <div class="who">
         <p class="nm">Sapphire</p><p class="num">0810 950 8336</p>
-        <div class="acts"><a class="pill" href="tel:+2348109508336">Call</a><a class="pill" href="https://wa.me/2348109508336?text=Hello%20Sapphire%2C%20I%27m%20replying%20to%20Utang%20%26%20Damilare%27s%20wedding%20invitation.">WhatsApp</a></div>
       </div>
       <div class="who">
         <p class="nm">Demilade</p><p class="num">0812 339 0077</p>
-        <div class="acts"><a class="pill" href="tel:+2348123390077">Call</a><a class="pill" href="https://wa.me/2348123390077?text=Hello%20Demilade%2C%20I%27m%20replying%20to%20Utang%20%26%20Damilare%27s%20wedding%20invitation.">WhatsApp</a></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIFT ============ -->
+<section class="lace rsvp gift">
+  <div class="lacetile" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="ask rv">Your presence is the greatest gift.<br>But if you'd like to bless us with cash, here it is</p>
+    <div class="formcard rv">
+      <p class="rtitle">GIFT</p>
+      <div class="giftrow"><span class="gl">Bank</span><span class="gv">BANK NAME</span></div>
+      <div class="giftrow"><span class="gl">Account name</span><span class="gv">ACCOUNT NAME</span></div>
+      <div class="giftrow"><span class="gl">Account number</span><span class="gv acct" id="acct">0000000000</span></div>
+      <button type="button" class="pill copy" id="copyAcct">Copy account number</button>
+      <p class="thanksnote">Thank you for your love</p>
     </div>
   </div>
 </section>
@@ -537,6 +559,12 @@ a{-webkit-tap-highlight-color:transparent}
   cover.addEventListener("click",open);
   cover.addEventListener("touchend",function(e){ e.preventDefault(); open(); },{passive:false});
   cover.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); }});
+
+  // gift: copy account number
+  var cb=document.getElementById("copyAcct");
+  if(cb) cb.addEventListener("click",function(){ var n=document.getElementById("acct").textContent.replace(/s/g,""), done=function(){ cb.textContent="Copied 2713"; setTimeout(function(){ cb.textContent="Copy account number"; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done,function(){ fallback(n); done(); }); } else { fallback(n); done(); } });
+  function fallback(t){ var a=document.createElement("textarea"); a.value=t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(a); }
 
   // music: starts on the tap, fades in, with a pause button
   var song=document.getElementById("song"), mute=document.getElementById("mute"), hasSong=false;
