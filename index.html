@@ -409,7 +409,7 @@ a{-webkit-tap-highlight-color:transparent}
   <div class="veil"></div>
 </div>
 
-<audio id="song" src="audio/ordinary.mp3" loop preload="none"></audio>
+<audio id="song" src="audio/god-only-knows.mp3" loop preload="metadata"></audio>
 <button id="mute" type="button" aria-label="Pause music" hidden><span></span><span></span><span></span><span></span></button>
 
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -482,9 +482,9 @@ a{-webkit-tap-highlight-color:transparent}
     <p class="ask rv">Your presence is the greatest gift.<br>Should you wish to give in cash, our details are below</p>
     <div class="formcard rv">
       <p class="rtitle">GIFT</p>
-      <div class="giftrow"><span class="gl">Bank</span><span class="gv">BANK NAME</span></div>
-      <div class="giftrow"><span class="gl">Account name</span><span class="gv">ACCOUNT NAME</span></div>
-      <div class="giftrow"><span class="gl">Account number</span><span class="gv acct" id="acct">0000000000</span></div>
+      <div class="giftrow"><span class="gl">Bank</span><span class="gv">Wema Bank</span></div>
+      <div class="giftrow"><span class="gl">Account name</span><span class="gv">Utang Edet Asuquo</span></div>
+      <div class="giftrow"><span class="gl">Account number</span><span class="gv acct" id="acct">0274033384</span></div>
       <button type="button" class="pill copy" id="copyAcct">Copy account number</button>
       <p class="thanksnote">Thank you for your love</p>
     </div>
@@ -545,8 +545,8 @@ a{-webkit-tap-highlight-color:transparent}
   cover.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); }});
 
   // gift: copy account number
-  var cb=document.getElementById("copyAcct");
-  if(cb) cb.addEventListener("click",function(){ var n=document.getElementById("acct").textContent.replace(/s/g,""), done=function(){ cb.textContent="Copied 2713"; setTimeout(function(){ cb.textContent="Copy account number"; },2000); };
+  var giftBtn=document.getElementById("copyAcct");
+  if(giftBtn) giftBtn.addEventListener("click",function(){ var n=document.getElementById("acct").textContent.replace(/\s/g,""), done=function(){ giftBtn.textContent="Copied ✓"; setTimeout(function(){ giftBtn.textContent="Copy account number"; },2000); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done,function(){ fallback(n); done(); }); } else { fallback(n); done(); } });
   function fallback(t){ var a=document.createElement("textarea"); a.value=t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(a); }
 
